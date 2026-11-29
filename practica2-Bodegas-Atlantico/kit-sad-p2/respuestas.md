@@ -73,6 +73,19 @@ Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red 
 qué hacen falta los dos?
 
 >
+### C4 · ¿Qué ve Suricata y qué ve el WAF ante un mismo ataque?
+
+En este apartado hemos comprobado que Suricata y el WAF cumplen funciones diferentes, pero se complementan para mejorar la seguridad de Bodegas Atlántico.
+
+Por una parte, Suricata está vigilando el tráfico de la interfaz WAN del firewall. Cuando un atacante realiza una petición HTTP hacia la tienda, Suricata puede observar la dirección IP de origen, la dirección pública de destino, los puertos y el protocolo utilizado. Además, puede detectar comportamientos sospechosos según las reglas que tengamos configuradas.
+
+Como está funcionando en modo IDS, su función en nuestra práctica es generar alertas, no bloquear las conexiones.
+
+Por otra parte, el WAF está situado delante de la tienda online y analiza las peticiones HTTP que llegan a la aplicación. Por ejemplo, si alguien introduce un patrón de inyección SQL en un parámetro de la URL, ModSecurity puede detectarlo mediante las reglas de OWASP CRS y bloquear la petición con un error 403.
+
+La principal diferencia es que Suricata nos permite vigilar la actividad de la red, mientras que el WAF está especializado en proteger la aplicación web.
+
+Por eso necesitamos los dos: Suricata nos ayuda a detectar comportamientos sospechosos en las conexiones y el WAF añade una protección más específica frente a ataques web. Utilizando ambas herramientas conseguimos una seguridad más completa, ya que no dependemos de una única medida de protección.
 
 ## Bloque D · La nota del servidor (D0 y D4)
 
