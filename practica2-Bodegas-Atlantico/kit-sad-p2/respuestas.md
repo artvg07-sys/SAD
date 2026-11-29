@@ -92,7 +92,19 @@ Por eso necesitamos los dos: Suricata nos ayuda a detectar comportamientos sospe
 Nota del análisis **antes** de bastionar (D0):
 
 >
+Antes de realizar las modificaciones de seguridad, he ejecutado Lynis en una copia limpia del laboratorio y he obtenido una puntuación de 57/100, con un total de 51 sugerencias pendientes.
+
+Entre las recomendaciones aparecían impedir el acceso SSH como root, reducir los intentos de autenticación y desactivar X11 Forwarding.
 
 Nota **después** (D4). ¿Por qué no llega a 100? ¿Significa que el servidor sigue inseguro? Comenta un aviso que siga saliendo.
 
 >
+Después de aplicar las configuraciones de SSH, Fail2ban y Nginx, he vuelto a ejecutar Lynis en el laboratorio bastionado y he conseguido una puntuación de 62/100, con 48 sugerencias pendientes.
+
+Esto supone una mejora de 5 puntos respecto a la copia inicial. Aunque no es una diferencia muy grande, hemos conseguido corregir varias configuraciones inseguras del servidor.
+
+La puntuación no llega a 100 porque Lynis analiza muchos aspectos del sistema y todavía existen recomendaciones pendientes. Esto no significa necesariamente que el servidor sea inseguro, ya que debemos valorar cada recomendación según el uso y las necesidades del servidor.
+
+Por ejemplo, sigue apareciendo la recomendación HTTP-6710, que aconseja configurar HTTPS en Nginx. Esta medida permitiría cifrar las comunicaciones entre el navegador y el servidor, evitando que los datos viajen en texto claro.
+
+En conclusión, hemos mejorado la seguridad del servidor y reducido algunas de sus vulnerabilidades de configuración. Aunque todavía quedan medidas que podríamos aplicar, hemos cumplido los objetivos de bastionado planteados en los ejercicios D1, D2 y D3
